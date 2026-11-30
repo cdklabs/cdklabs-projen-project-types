@@ -2788,7 +2788,7 @@ __metadata:
     jsii-pacmak: "npm:^1.143.0"
     jsii-reflect: "npm:^1.143.0"
     jsii-rosetta: "npm:~5.9"
-    projen: "npm:^0.105.6"
+    projen: "npm:^0.105.14"
     ts-jest: "npm:^29"
     ts-node: "npm:^10.9.2"
     typescript: "npm:~5.9"
@@ -3785,10 +3785,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fast-json-patch@npm:^3.1.1":
-  version: 3.1.1
-  resolution: "fast-json-patch@npm:3.1.1"
-  checksum: 10c0/8a0438b4818bb53153275fe5b38033610e8c9d9eb11869e6a7dc05eb92fa70f3caa57015e344eb3ae1e71c7a75ad4cc6bc2dc9e0ff281d6ed8ecd44505210ca8
+"fast-json-patch@npm:^3.1.2":
+  version: 3.1.2
+  resolution: "fast-json-patch@npm:3.1.2"
+  checksum: 10c0/502afeb726d7e5993b725641691a1929acac4177cfcba32571801d8ac7f6a8062564e6a7153f8726261a3b4c7bc3ef951652a7ec54d6299224c65e661e100b77
   languageName: node
   linkType: hard
 
@@ -6268,9 +6268,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"projen@npm:^0.105.6":
-  version: 0.105.6
-  resolution: "projen@npm:0.105.6"
+"projen@npm:^0.105.14":
+  version: 0.105.14
+  resolution: "projen@npm:0.105.14"
   dependencies:
     "@iarna/toml": "npm:^2.2.5"
     case: "npm:^1.6.3"
@@ -6280,7 +6280,7 @@ __metadata:
     conventional-changelog-config-spec: "npm:^2.1.0"
     dax: "npm:^0.50.2"
     fast-glob: "npm:^3.3.3"
-    fast-json-patch: "npm:^3.1.1"
+    fast-json-patch: "npm:^3.1.2"
     ini: "npm:^2.0.0"
     parse-conflict-json: "npm:^4.0.0"
     properties-file: "npm:^5.0.7"
@@ -6292,7 +6292,7 @@ __metadata:
     constructs: ^10.5.0
   bin:
     projen: bin/projen
-  checksum: 10c0/c90f9aff9c2d9042806fbe46448b07059074772ba57bae898d10572ebf46e3cf9f41925ccc9ea38d3cc61c302656a85fa1ebf9f93f5ffc6432ba9d7238496dab
+  checksum: 10c0/1da809da4f22bdacdf1d7917cafef9f0580b5311c798ac8663a0cd85b56b0b5cc9e6d27c374738a95e53791b0159f6702595704904ecd9c9339b80d98c8c704e
   languageName: node
   linkType: hard
 
