@@ -2797,7 +2797,7 @@ __metadata:
     jsii-pacmak: "npm:^1.143.0"
     jsii-reflect: "npm:^1.143.0"
     jsii-rosetta: "npm:~5.9"
-    projen: "npm:^0.105.14"
+    projen: "npm:^0.105.21"
     ts-jest: "npm:^29"
     ts-node: "npm:^10.9.2"
     typescript: "npm:~5.9"
@@ -6359,9 +6359,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"projen@npm:^0.105.14":
-  version: 0.105.14
-  resolution: "projen@npm:0.105.14"
+"projen@npm:^0.105.21":
+  version: 0.105.21
+  resolution: "projen@npm:0.105.21"
   dependencies:
     "@iarna/toml": "npm:^2.2.5"
     case: "npm:^1.6.3"
@@ -6383,7 +6383,7 @@ __metadata:
     constructs: ^10.5.0
   bin:
     projen: bin/projen
-  checksum: 10c0/1da809da4f22bdacdf1d7917cafef9f0580b5311c798ac8663a0cd85b56b0b5cc9e6d27c374738a95e53791b0159f6702595704904ecd9c9339b80d98c8c704e
+  checksum: 10c0/9b29bb4958d73061f8189ebe7b2feb669b2a944b1c1d969ef9aa6a481ae429604b559a2e11d68b4c11a07e6c7c0593ef3f95f03efee46a5f1d6d2bdb629e0157
   languageName: node
   linkType: hard
 
