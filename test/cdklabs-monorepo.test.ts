@@ -1428,6 +1428,25 @@ describe('auto-queue workflow credentials', () => {
   });
 });
 
+describe('workspace eslintrc fix', () => {
+  test('generates .eslintrc.cjs (not .eslintrc.js), which ESLint also loads in ESM packages', () => {
+    const parent = new yarn.CdkLabsMonorepo({
+      name: 'monorepo',
+      defaultReleaseBranch: 'main',
+    });
+
+    new yarn.TypeScriptWorkspace({
+      parent,
+      name: '@cdklabs/one',
+    });
+
+    const outdir = Testing.synth(parent);
+
+    expect(outdir['packages/@cdklabs/one/.eslintrc.cjs']).toBeDefined();
+    expect(outdir['packages/@cdklabs/one/.eslintrc.js']).toBeUndefined();
+  });
+});
+
 function parseJsonWithMarker(content: string): any {
   return JSON.parse(content.split('\n').slice(1).join('\n'));
 }
