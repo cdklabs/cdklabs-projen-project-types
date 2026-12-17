@@ -88,7 +88,12 @@ export class Monorepo extends typescript.TypeScriptProject {
           extends: ['plugin:prettier/recommended'],
         },
       });
-      this.tasks.addTask('fmt', { exec: 'eslint --ext .ts --fix --no-error-on-unmatched-pattern projenrc .projenrc.ts' });
+      this.tasks.addTask('fmt', {
+        exec: 'eslint --ext .ts --fix --no-error-on-unmatched-pattern projenrc .projenrc.ts',
+        // ESLint 9 only reads .eslintrc.* files when this is explicitly disabled, same as
+        // the `eslint` task projen's `Eslint` component generates for the workspaces.
+        env: { ESLINT_USE_FLAT_CONFIG: 'false' },
+      });
 
       this.vscode?.extensions.addRecommendations('esbenp.prettier-vscode', 'dbaeumer.vscode-eslint');
       this.vscode?.settings.addSetting('editor.defaultFormatter', 'esbenp.prettier-vscode');
