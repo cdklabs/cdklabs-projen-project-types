@@ -307,15 +307,20 @@ export class TypeScriptWorkspace extends typescript.TypeScriptProject implements
   /**
    * Need to hack ESLint config
    *
-   * .eslintrc.js will take precedence over the JSON file, it will load the
+   * .eslintrc.cjs will take precedence over the JSON file, it will load the
    * JSON file and patch it with a dynamic directory name that cannot be represented in
    * plain JSON (see https://github.com/projen/projen/issues/2405).
+   *
+   * Named ".cjs" rather than ".js" so ESLint can still load it with require() in workspaces
+   * whose package.json sets "type": "module" (Node would otherwise try to parse a ".js" file
+   * as ESM, and the file uses require()/module.exports). ESLint looks for .eslintrc.js and
+   * .eslintrc.cjs, so this works identically in CommonJS packages too.
    *
    * Since eslint config is loaded with different cwd's depending on whether it's
    * from the VSCode plugin or from the command line, use absolute paths everywhere.
    */
   protected addEslintRcFix() {
-    const eslintRc = new SourceCode(this, '.eslintrc.js');
+    const eslintRc = new SourceCode(this, '.eslintrc.cjs');
     eslintRc.line('var path = require(\'path\');');
     eslintRc.line('var fs = require(\'fs\');');
     eslintRc.line('var contents = fs.readFileSync(`${__dirname}/.eslintrc.json`, { encoding: \'utf-8\' });');
