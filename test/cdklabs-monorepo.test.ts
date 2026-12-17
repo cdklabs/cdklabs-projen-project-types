@@ -1377,6 +1377,23 @@ describe('install trigger handling', () => {
   });
 });
 
+describe('prettier fmt task', () => {
+  test('sets ESLINT_USE_FLAT_CONFIG=false so ESLint 9 reads .eslintrc.json', () => {
+    const parent = new yarn.CdkLabsMonorepo({
+      name: 'monorepo',
+      defaultReleaseBranch: 'main',
+      prettier: true,
+    });
+
+    const outdir = Testing.synth(parent);
+    const tasks = outdir['.projen/tasks.json'].tasks;
+
+    expect(tasks.fmt.env).toEqual(expect.objectContaining({
+      ESLINT_USE_FLAT_CONFIG: 'false',
+    }));
+  });
+});
+
 function parseJsonWithMarker(content: string): any {
   return JSON.parse(content.split('\n').slice(1).join('\n'));
 }
