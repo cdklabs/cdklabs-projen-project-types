@@ -330,6 +330,16 @@ export class TypeScriptWorkspace extends typescript.TypeScriptProject implements
     eslintRc.line('// Patch the .json config with something that can only be represented in JS');
     eslintRc.line('json.parserOptions.tsconfigRootDir = __dirname;');
     eslintRc.line('module.exports = json;');
+
+    // This is a dev-only config file, like the .eslintrc.json it patches. Neither should
+    // end up in the published npm tarball.
+    this.addPackageIgnore('/.eslintrc.cjs');
+
+    // Yarn Berry writes a .yarnrc.yml into every workspace; it's dev-only and shouldn't
+    // be published either.
+    if (this.monorepo.settings.yarnBerry) {
+      this.addPackageIgnore('/.yarnrc.yml');
+    }
   }
 
   /**

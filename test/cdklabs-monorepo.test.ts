@@ -1447,6 +1447,60 @@ describe('workspace eslintrc fix', () => {
   });
 });
 
+describe('workspace generated dev files are not published', () => {
+  test('.eslintrc.cjs is excluded from the npm package', () => {
+    const parent = new yarn.CdkLabsMonorepo({
+      name: 'monorepo',
+      defaultReleaseBranch: 'main',
+    });
+
+    new yarn.TypeScriptWorkspace({
+      parent,
+      name: '@cdklabs/one',
+    });
+
+    const outdir = Testing.synth(parent);
+    const npmignore = outdir['packages/@cdklabs/one/.npmignore'];
+
+    expect(npmignore).toContain('/.eslintrc.cjs');
+  });
+
+  test('.yarnrc.yml is excluded from the npm package when using Yarn Berry', () => {
+    const parent = new yarn.CdkLabsMonorepo({
+      name: 'monorepo',
+      defaultReleaseBranch: 'main',
+      yarnBerry: true,
+    });
+
+    new yarn.TypeScriptWorkspace({
+      parent,
+      name: '@cdklabs/one',
+    });
+
+    const outdir = Testing.synth(parent);
+    const npmignore = outdir['packages/@cdklabs/one/.npmignore'];
+
+    expect(npmignore).toContain('/.yarnrc.yml');
+  });
+
+  test('.yarnrc.yml is not ignored when not using Yarn Berry (it is not generated)', () => {
+    const parent = new yarn.CdkLabsMonorepo({
+      name: 'monorepo',
+      defaultReleaseBranch: 'main',
+    });
+
+    new yarn.TypeScriptWorkspace({
+      parent,
+      name: '@cdklabs/one',
+    });
+
+    const outdir = Testing.synth(parent);
+    const npmignore = outdir['packages/@cdklabs/one/.npmignore'];
+
+    expect(npmignore).not.toContain('/.yarnrc.yml');
+  });
+});
+
 function parseJsonWithMarker(content: string): any {
   return JSON.parse(content.split('\n').slice(1).join('\n'));
 }
