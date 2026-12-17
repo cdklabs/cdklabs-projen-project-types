@@ -1,4 +1,4 @@
-import { javascript } from 'projen';
+import { github, javascript } from 'projen';
 import { Testing } from 'projen/lib/testing';
 import * as YAML from 'yaml';
 import { yarn } from '../src';
@@ -1391,6 +1391,40 @@ describe('prettier fmt task', () => {
     expect(tasks.fmt.env).toEqual(expect.objectContaining({
       ESLINT_USE_FLAT_CONFIG: 'false',
     }));
+  });
+});
+
+describe('auto-queue workflow credentials', () => {
+  test('uses githubOptions.projenCredentials environment when set', () => {
+    const parent = new yarn.CdkLabsMonorepo({
+      name: 'monorepo',
+      defaultReleaseBranch: 'main',
+      githubOptions: {
+        projenCredentials: github.GithubCredentials.fromPersonalAccessToken({
+          secret: 'PROJEN_GITHUB_TOKEN',
+          environment: 'automation',
+        }),
+      },
+    });
+
+    const outdir = Testing.synth(parent);
+    const autoQueueWorkflow = YAML.parse(outdir['.github/workflows/auto-queue.yml']);
+
+    expect(autoQueueWorkflow.jobs.enableAutoQueue.environment).toEqual('automation');
+  });
+
+  test('falls back to the default PAT credentials when githubOptions.projenCredentials is not set', () => {
+    const parent = new yarn.CdkLabsMonorepo({
+      name: 'monorepo',
+      defaultReleaseBranch: 'main',
+    });
+
+    const outdir = Testing.synth(parent);
+    const autoQueueWorkflow = YAML.parse(outdir['.github/workflows/auto-queue.yml']);
+
+    expect(autoQueueWorkflow.jobs.enableAutoQueue.environment).toBeUndefined();
+    const tokenStep = autoQueueWorkflow.jobs.enableAutoQueue.steps.find((s: any) => s.env?.GH_TOKEN);
+    expect(tokenStep.env.GH_TOKEN).toContain('PROJEN_GITHUB_TOKEN');
   });
 });
 

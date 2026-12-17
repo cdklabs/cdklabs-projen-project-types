@@ -367,10 +367,13 @@ export class CdkLabsMonorepo extends Monorepo {
       workflowNodeVersion: options.workflowNodeVersion ?? 'lts/*',
     });
 
-    new github.MergeQueue(this, {
-      autoQueueOptions: {
-        projenCredentials: github.GithubCredentials.fromPersonalAccessToken({ secret: 'PROJEN_GITHUB_TOKEN' }),
-      },
-    });
+    // Don't pass `projenCredentials` here: `AutoQueue` already falls back to the project's
+    // own `githubOptions.projenCredentials` (which defaults to the same PAT, see
+    // `GitHub`'s constructor) when `autoQueueOptions.projenCredentials` is not set. Setting
+    // it explicitly would unconditionally override `githubOptions.projenCredentials`, so the
+    // auto-queue workflow would ignore any environment the caller configured for it and the
+    // other workflows (upgrade, self-mutation) would end up running in a different
+    // environment than auto-queue.
+    new github.MergeQueue(this);
   }
 }
