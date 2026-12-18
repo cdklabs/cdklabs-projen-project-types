@@ -36,7 +36,7 @@
     "organization": true
   },
   "devDependencies": {
-    "@jsii/spec": "^1.143.0",
+    "@jsii/spec": "^1.500.0",
     "@stylistic/eslint-plugin": "^2",
     "@types/jest": "^30",
     "@types/node": "^18",
@@ -53,7 +53,7 @@
     "jsii-diff": "^1.143.0",
     "jsii-docgen": "^10.5.0",
     "jsii-pacmak": "^1.143.0",
-    "jsii-reflect": "^1.143.0",
+    "jsii-reflect": "^1.500.0",
     "jsii-rosetta": "~5.9",
     "projen": "^0.105.21",
     "ts-jest": "^29",
