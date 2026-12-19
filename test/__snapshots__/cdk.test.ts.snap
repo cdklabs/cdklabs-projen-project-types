@@ -337,7 +337,7 @@ jobs:
           ref: \${{ github.event.pull_request.head.ref }}
           repository: \${{ github.event.pull_request.head.repo.full_name }}
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -382,7 +382,7 @@ jobs:
       contents: read
     if: \${{ !needs.build.outputs.self_mutation_happened }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -529,7 +529,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -576,7 +576,7 @@ jobs:
       contents: write
     if: needs.release.outputs.tag_exists != 'true' && needs.release.outputs.latest_commit == github.sha
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -609,7 +609,7 @@ jobs:
       contents: read
     if: needs.release.outputs.tag_exists != 'true' && needs.release.outputs.latest_commit == github.sha
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -760,7 +760,7 @@ jobs:
           ref: main
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
       - name: Install dependencies
         id: install_dependencies
         run: yarn install --check-files --frozen-lockfile
@@ -862,7 +862,7 @@ jobs:
           ref: main
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -967,7 +967,7 @@ jobs:
           ref: main
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -1654,7 +1654,7 @@ junit.xml
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=latest",
               "--peer",
@@ -1692,7 +1692,7 @@ junit.xml
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=minor",
               "--peer",
@@ -2514,7 +2514,7 @@ jobs:
           ref: \${{ github.event.pull_request.head.ref }}
           repository: \${{ github.event.pull_request.head.repo.full_name }}
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -2559,7 +2559,7 @@ jobs:
       contents: read
     if: \${{ !needs.build.outputs.self_mutation_happened }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -2706,7 +2706,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -2753,7 +2753,7 @@ jobs:
       contents: write
     if: needs.release.outputs.tag_exists != 'true' && needs.release.outputs.latest_commit == github.sha
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -2786,7 +2786,7 @@ jobs:
       contents: read
     if: needs.release.outputs.tag_exists != 'true' && needs.release.outputs.latest_commit == github.sha
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -2937,7 +2937,7 @@ jobs:
           ref: main
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
       - name: Install dependencies
         id: install_dependencies
         run: yarn install --check-files --frozen-lockfile
@@ -3039,7 +3039,7 @@ jobs:
           ref: main
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3144,7 +3144,7 @@ jobs:
           ref: main
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3780,7 +3780,7 @@ junit.xml
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=latest",
               "--peer",
@@ -3818,7 +3818,7 @@ junit.xml
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=minor",
               "--peer",
@@ -4595,7 +4595,7 @@ jobs:
           ref: \${{ github.event.pull_request.head.ref }}
           repository: \${{ github.event.pull_request.head.repo.full_name }}
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -4734,7 +4734,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -4779,7 +4779,7 @@ jobs:
       contents: write
     if: needs.release.outputs.tag_exists != 'true' && needs.release.outputs.latest_commit == github.sha
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -4913,7 +4913,7 @@ jobs:
           ref: main
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
       - name: Install dependencies
         id: install_dependencies
         run: yarn install --check-files --frozen-lockfile
@@ -5015,7 +5015,7 @@ jobs:
           ref: main
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -5120,7 +5120,7 @@ jobs:
           ref: main
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -5685,7 +5685,7 @@ junit.xml
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=latest",
               "--peer",
@@ -5723,7 +5723,7 @@ junit.xml
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=minor",
               "--peer",

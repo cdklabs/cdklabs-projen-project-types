@@ -47,7 +47,7 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"",
   {
     "id": "setup_node_js",
     "name": "Setup Node.js",
-    "uses": "actions/setup-node@v7.1.0",
+    "uses": "actions/setup-node@v7.2.0",
     "with": {
       "node-version": "lts/*",
       "package-manager-cache": false,
@@ -297,7 +297,7 @@ jobs:
           ref: \${{ github.event.pull_request.head.ref }}
           repository: \${{ github.event.pull_request.head.repo.full_name }}
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -480,7 +480,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -1430,7 +1430,7 @@ tsconfig.tsbuildinfo
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=minor",
               "--peer",
@@ -2268,7 +2268,7 @@ tsconfig.tsbuildinfo
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=minor",
               "--peer",
@@ -2884,7 +2884,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3103,7 +3103,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-schema_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3137,7 +3137,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-schema_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3188,7 +3188,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-api_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3224,7 +3224,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-api_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3275,7 +3275,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-diff_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3311,7 +3311,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-diff_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3362,7 +3362,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-toolkit_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3399,7 +3399,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-toolkit_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3450,7 +3450,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-cli_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3486,7 +3486,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-cli_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3537,7 +3537,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-integ-runner_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3573,7 +3573,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-integ-runner_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3714,7 +3714,7 @@ jobs:
           ref: \${{ github.event.pull_request.head.ref }}
           repository: \${{ github.event.pull_request.head.repo.full_name }}
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3858,7 +3858,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3965,7 +3965,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-one_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -3999,7 +3999,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-one_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -4050,7 +4050,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-two_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -4084,7 +4084,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-two_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -4204,7 +4204,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -5234,7 +5234,7 @@ tsconfig.tsbuildinfo
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=minor",
               "--peer",
@@ -6166,7 +6166,7 @@ tsconfig.tsbuildinfo
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=minor",
               "--peer",
@@ -6787,7 +6787,7 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"",
   {
     "id": "setup_node_js",
     "name": "Setup Node.js",
-    "uses": "actions/setup-node@v7.1.0",
+    "uses": "actions/setup-node@v7.2.0",
     "with": {
       "node-version": "lts/*",
       "package-manager-cache": false,
@@ -6939,7 +6939,7 @@ jobs:
           ref: \${{ github.event.pull_request.head.ref }}
           repository: \${{ github.event.pull_request.head.repo.full_name }}
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -7122,7 +7122,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -8074,7 +8074,7 @@ tsconfig.tsbuildinfo
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=minor",
               "--peer",
@@ -8686,7 +8686,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -8821,7 +8821,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-base_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -8855,7 +8855,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-base_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -8906,7 +8906,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-mid_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -8942,7 +8942,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-mid_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -8993,7 +8993,7 @@ jobs:
       contents: write
     if: \${{ !cancelled() && !failure() && needs.cdklabs-top_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
@@ -9029,7 +9029,7 @@ jobs:
       contents: read
     if: \${{ !cancelled() && !failure() && needs.cdklabs-top_release.result == 'success' }}
     steps:
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           package-manager-cache: false
